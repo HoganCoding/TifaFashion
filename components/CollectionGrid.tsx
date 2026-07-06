@@ -3,16 +3,26 @@
 import { useMemo, useState } from "react";
 import LookCard from "./LookCard";
 import RevealOnScroll from "./RevealOnScroll";
-import type { Look } from "@/lib/data";
+import type { Look } from "@/lib/content";
 
-export default function CollectionGrid({ looks }: { looks: Look[] }) {
+export default function CollectionGrid({ looks, allLabel }: { looks: Look[]; allLabel: string }) {
   const categories = useMemo(
-    () => ["All", ...Array.from(new Set(looks.map((l) => l.category)))],
-    [looks]
+    () => [allLabel, ...Array.from(new Set(looks.map((l) => l.category)))],
+    [looks, allLabel]
   );
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState(allLabel);
 
-  const filtered = active === "All" ? looks : looks.filter((l) => l.category === active);
+  // A previously-selected category string won't match the new locale's text
+  // after a language switch, so reset the filter when the label set changes.
+  // Adjusted during render (React's recommended pattern) rather than in an
+  // effect, to avoid an extra render pass.
+  const [prevAllLabel, setPrevAllLabel] = useState(allLabel);
+  if (allLabel !== prevAllLabel) {
+    setPrevAllLabel(allLabel);
+    setActive(allLabel);
+  }
+
+  const filtered = active === allLabel ? looks : looks.filter((l) => l.category === active);
 
   return (
     <div>
@@ -24,8 +34,8 @@ export default function CollectionGrid({ looks }: { looks: Look[] }) {
             onClick={() => setActive(category)}
             className={`eyebrow border px-5 py-2 transition-colors ${
               active === category
-                ? "border-ink bg-ink text-ivory"
-                : "border-line text-stone hover:border-ink hover:text-ink"
+                ? "border-foreground bg-foreground text-background"
+                : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
             }`}
           >
             {category}

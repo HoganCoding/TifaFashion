@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 :root {
   --color-ink: #0c0a09;
   --color-charcoal: #1c1917;
@@ -10,6 +12,25 @@
   --color-line: #d6d3d1;
   --color-gold: #a16207;
   --color-gold-soft: #c9a35b;
+
+  /* Semantic tokens: the page's own chrome (nav, cards, body copy).
+     Brand bands that are intentionally always-dark — hero, footer,
+     editorial teaser, pull-quote — keep using the fixed colors above. */
+  --background: var(--color-ivory);
+  --foreground: var(--color-ink);
+  --surface: var(--color-paper);
+  --border: var(--color-line);
+  --muted-foreground: var(--color-stone);
+  --accent: var(--color-gold);
+}
+
+.dark {
+  --background: #17140f;
+  --foreground: var(--color-ivory);
+  --surface: var(--color-charcoal);
+  --border: #3a352f;
+  --muted-foreground: #b3aca3;
+  --accent: var(--color-gold-soft);
 }
 
 @theme inline {
@@ -22,6 +43,13 @@
   --color-line: var(--color-line);
   --color-gold: var(--color-gold);
   --color-gold-soft: var(--color-gold-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
 
   --font-display: var(--font-playfair);
   --font-sans: var(--font-inter);
@@ -58,9 +86,10 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-ink);
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .text-balance {
@@ -73,5 +102,5 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--color-stone);
+  color: var(--muted-foreground);
 }

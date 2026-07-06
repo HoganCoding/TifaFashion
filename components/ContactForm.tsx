@@ -1,11 +1,14 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 const fieldClass =
-  "w-full border-b border-line bg-transparent py-3 text-sm text-ink outline-none transition-colors placeholder:text-stone/60 focus:border-gold";
+  "w-full border-b border-border bg-transparent py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent";
 
 export default function ContactForm() {
+  const { t } = useLanguage();
+  const form = t.contactPage.form;
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -15,14 +18,9 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="border border-line p-8">
-        <p className="font-display text-2xl italic text-ink">
-          Thank you for reaching out.
-        </p>
-        <p className="mt-3 text-sm text-stone">
-          A member of our client relations team will be in touch within one
-          business day.
-        </p>
+      <div className="border border-border p-8">
+        <p className="font-display text-2xl italic text-foreground">{form.thanksTitle}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{form.thanksBody}</p>
       </div>
     );
   }
@@ -32,13 +30,13 @@ export default function ContactForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="eyebrow mb-2 block">
-            Name
+            {form.name}
           </label>
           <input id="name" name="name" type="text" required className={fieldClass} placeholder="Jane Doe" />
         </div>
         <div>
           <label htmlFor="email" className="eyebrow mb-2 block">
-            Email
+            {form.email}
           </label>
           <input id="email" name="email" type="email" required className={fieldClass} placeholder="jane@email.com" />
         </div>
@@ -46,19 +44,18 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="subject" className="eyebrow mb-2 block">
-          Subject
+          {form.subject}
         </label>
-        <select id="subject" name="subject" className={fieldClass} defaultValue="General Inquiry">
-          <option>General Inquiry</option>
-          <option>Private Appointment</option>
-          <option>Press &amp; Media</option>
-          <option>Wholesale</option>
+        <select id="subject" name="subject" className={fieldClass} defaultValue={form.subjectOptions[0]}>
+          {form.subjectOptions.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
         </select>
       </div>
 
       <div>
         <label htmlFor="message" className="eyebrow mb-2 block">
-          Message
+          {form.message}
         </label>
         <textarea
           id="message"
@@ -66,15 +63,15 @@ export default function ContactForm() {
           required
           rows={5}
           className={fieldClass}
-          placeholder="Tell us how we can help..."
+          placeholder={form.messagePlaceholder}
         />
       </div>
 
       <button
         type="submit"
-        className="eyebrow border border-ink px-8 py-3 text-ink transition-colors hover:border-gold hover:text-gold"
+        className="eyebrow border border-foreground px-8 py-3 text-foreground transition-colors hover:border-accent hover:text-accent"
       >
-        Send Message
+        {form.submit}
       </button>
     </form>
   );

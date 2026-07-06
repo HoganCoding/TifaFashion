@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 export default function Newsletter({ dark = false }: { dark?: boolean }) {
+  const { t } = useLanguage();
   const [status, setStatus] = useState<"idle" | "submitted">("idle");
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -10,27 +12,25 @@ export default function Newsletter({ dark = false }: { dark?: boolean }) {
     setStatus("submitted");
   }
 
-  const base = dark ? "text-ivory" : "text-ink";
+  const base = dark ? "text-ivory" : "text-foreground";
 
   return (
     <div>
       {status === "submitted" ? (
-        <p className={`font-display text-lg italic ${base}`}>
-          Thank you — welcome to the house of Tifa.
-        </p>
+        <p className={`font-display text-lg italic ${base}`}>{t.newsletter.thanks}</p>
       ) : (
         <form onSubmit={handleSubmit} className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
           <label htmlFor="email" className="sr-only">
-            Email address
+            {t.newsletter.placeholder}
           </label>
           <input
             id="email"
             name="email"
             type="email"
             required
-            placeholder="Your email address"
-            className={`w-full flex-1 border-b bg-transparent px-1 py-2 text-sm outline-none transition-colors placeholder:text-stone/70 focus:border-gold ${
-              dark ? "border-ivory/30 text-ivory" : "border-line text-ink"
+            placeholder={t.newsletter.placeholder}
+            className={`w-full flex-1 border-b bg-transparent px-1 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-accent ${
+              dark ? "border-ivory/30 text-ivory" : "border-border text-foreground"
             }`}
           />
           <button
@@ -38,10 +38,10 @@ export default function Newsletter({ dark = false }: { dark?: boolean }) {
             className={`eyebrow shrink-0 border px-6 py-2 transition-colors ${
               dark
                 ? "border-ivory/40 text-ivory hover:border-gold-soft hover:text-gold-soft"
-                : "border-ink text-ink hover:border-gold hover:text-gold"
+                : "border-foreground text-foreground hover:border-accent hover:text-accent"
             }`}
           >
-            Subscribe
+            {t.newsletter.button}
           </button>
         </form>
       )}

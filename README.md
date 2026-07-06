@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tifa Fashion
+
+Luxury lookbook site for Tifa Fashion, built with Next.js (App Router),
+Tailwind CSS, and Framer Motion. Minimalist luxury design system: ivory /
+ink / gold palette, Playfair Display + Inter typography.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pages: Home (`/`), full lookbook with category filters (`/collection`),
+brand story (`/about`), and appointment/contact form (`/contact`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Product photography has not been supplied yet, so `components/PlaceholderPlate.tsx`
+renders an art-directed gradient plate in its place. Swap it for a real
+`next/image` once photography is available (see `lib/data.ts` for the
+per-look metadata that already exists).
 
-## Learn More
+## Deploying to Hostinger (Node.js hosting)
 
-To learn more about Next.js, take a look at the following resources:
+1. Push this repo to GitHub (or pull it directly from hPanel's Git feature).
+2. In hPanel, open **Advanced → Node.js** and create an application:
+   - Node.js version: 18 or newer
+   - Application root: the folder you deployed this repo into
+   - Application startup file: `server.js`
+   - Run `npm install && npm run build` (hPanel exposes a button for this,
+     or run it over SSH) before starting the app.
+3. Start/restart the app from hPanel. Passenger will run `node server.js`
+   and route traffic to it on the port it assigns via `process.env.PORT`.
+4. Point your domain (or a subdomain) at the application in hPanel's
+   Node.js screen.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`npm run start:hostinger` runs the same `server.js` entry point locally if
+you want to verify a production build before deploying.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 (App Router, Turbopack)
+- Tailwind CSS v4
+- Framer Motion (scroll reveals, respects `prefers-reduced-motion`)
+- lucide-react icons
